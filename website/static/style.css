@@ -1,0 +1,795 @@
+Personal Notebook - Classic Modern Design
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+/* CSS Variables for consistent theming */
+:root {
+  --primary-color: #2c3e50;
+  --secondary-color: #34495e;
+  --accent-color: #e74c3c;
+  --success-color: #27ae60;
+  --warning-color: #f39c12;
+  --background-color: #f8f9fa;
+  --paper-color: #ffffff;
+  --text-primary: #2c3e50;
+  --text-secondary: #7f8c8d;
+  --border-color: #e9ecef;
+  --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 4px 20px rgba(0, 0, 0, 0.15);
+  --shadow-heavy: 0 8px 30px rgba(0, 0, 0, 0.2);
+  --border-radius: 12px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Notebook paper texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(90deg, transparent 79px, #abced4 79px, #abced4 81px, transparent 81px),
+    linear-gradient(#eee .1em, transparent .1em);
+  background-size: 100% 1.2em;
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Navigation Styles */
+.navbar {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
+  box-shadow: var(--shadow-medium);
+  border: none;
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+.navbar-brand {
+  font-family: 'Crimson Text', serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: white !important;
+  text-decoration: none;
+}
+
+.navbar-brand::before {
+  content: "📔";
+  margin-right: 0.5rem;
+}
+
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-weight: 500;
+  padding: 0.5rem 1rem !important;
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: var(--transition);
+}
+
+.nav-link:hover {
+  color: white !important;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.nav-link:hover::before {
+  left: 100%;
+}
+
+/* Container and Layout */
+.container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* Alert Styles */
+.alert {
+  border: none;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-light);
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.5rem;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+}
+
+.alert::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: currentColor;
+}
+
+.alert-danger {
+  background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+  color: var(--accent-color);
+  border-left: 4px solid var(--accent-color);
+}
+
+.alert-success {
+  background: linear-gradient(135deg, #f0fff4 0%, #c6f6d5 100%);
+  color: var(--success-color);
+  border-left: 4px solid var(--success-color);
+}
+
+.close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.close:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Page Title */
+h1 {
+  font-family: 'Crimson Text', serif;
+  color: var(--primary-color);
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+  text-align: center;
+  font-weight: 600;
+  position: relative;
+}
+
+h1::before {
+  content: "📝";
+  display: block;
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+h1::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  margin: 0.5rem auto;
+  border-radius: 2px;
+}
+
+/* Enhanced Notes List Styles */
+#notes {
+  background: var(--paper-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-medium);
+  margin-bottom: 2rem;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  position: relative;
+  min-height: 200px;
+}
+
+#notes::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 80px;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(to bottom, #ff6b6b, #ff8e8e);
+  opacity: 0.4;
+  z-index: 1;
+}
+
+/* Individual Note Item Styling */
+.list-group-item {
+  border: none;
+  border-bottom: 1px solid rgba(233, 236, 239, 0.5);
+  padding: 1.5rem 2rem 1.5rem 100px;
+  background: var(--paper-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  transition: var(--transition);
+  font-family: 'Crimson Text', serif;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  position: relative;
+  min-height: 80px;
+  word-wrap: break-word;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 1.7rem,
+    rgba(233, 236, 239, 0.3) 1.7rem,
+    rgba(233, 236, 239, 0.3) 1.8rem
+  );
+}
+
+/* Note bullet point styling */
+.list-group-item::before {
+  content: '📌';
+  position: absolute;
+  left: 50px;
+  top: 1.5rem;
+  font-size: 1.2rem;
+  z-index: 2;
+}
+
+/* Note content wrapper */
+.list-group-item > span {
+  flex: 1;
+  margin-right: 1rem;
+  color: var(--text-primary);
+  font-weight: 400;
+  z-index: 2;
+  position: relative;
+}
+
+/* Note hover effects */
+.list-group-item:hover {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  transform: translateX(8px);
+  box-shadow: var(--shadow-light);
+}
+
+.list-group-item:hover::before {
+  content: '📍';
+  transform: scale(1.1);
+}
+
+.list-group-item:last-child {
+  border-bottom: none;
+}
+
+/* Enhanced Delete Button Styling */
+.list-group-item .close {
+  background: linear-gradient(135deg, var(--accent-color) 0%, #c0392b 100%);
+  color: white;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: bold;
+  margin-left: 1rem;
+  flex-shrink: 0;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  z-index: 3;
+  box-shadow: var(--shadow-light);
+}
+
+.list-group-item .close::before {
+  content: '🗑️';
+  font-size: 0.9rem;
+  position: absolute;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.list-group-item .close:hover {
+  background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+  transform: scale(1.15) rotate(5deg);
+  box-shadow: var(--shadow-medium);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.list-group-item .close:hover::before {
+  opacity: 1;
+}
+
+.list-group-item .close:hover span {
+  opacity: 0;
+}
+
+.list-group-item .close:active {
+  transform: scale(0.95);
+}
+
+/* Empty state styling */
+#notes:empty::after {
+  content: '📝 No notes yet. Start writing your first note below!';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-style: italic;
+  font-family: 'Crimson Text', serif;
+  font-size: 1.2rem;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: var(--border-radius);
+  margin: 1rem;
+}
+
+/* Form Styles */
+form {
+  background: var(--paper-color);
+  padding: 2.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-medium);
+  margin-bottom: 2rem;
+  position: relative;
+  border: 1px solid var(--border-color);
+}
+
+form::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 80px;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(to bottom, #ff6b6b, #ff8e8e);
+  opacity: 0.4;
+}
+
+h3 {
+  font-family: 'Crimson Text', serif;
+  color: var(--primary-color);
+  font-size: 1.8rem;
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+h3::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  margin: 0.5rem auto;
+  border-radius: 2px;
+}
+
+/* Welcome message styling */
+h3[align="center"]::before {
+  content: "👋";
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+label::before {
+  content: "✏️";
+  margin-right: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* Input Styles */
+.form-control {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  transition: var(--transition);
+  background: var(--paper-color);
+  color: var(--text-primary);
+  font-family: inherit;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.1);
+  transform: translateY(-2px);
+}
+
+.form-control::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+/* Textarea Specific */
+textarea.form-control {
+  min-height: 120px;
+  resize: vertical;
+  font-family: 'Crimson Text', serif;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 1.7rem,
+    #e9ecef 1.7rem,
+    #e9ecef 1.8rem
+  );
+  padding-top: 1rem;
+  padding-left: 1.5rem;
+}
+
+textarea.form-control::placeholder {
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+/* Button Styles */
+.btn {
+  display: inline-block;
+  padding: 0.875rem 2rem;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  font-family: inherit;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: var(--transition);
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: white;
+  box-shadow: var(--shadow-light);
+}
+
+.btn-primary::after {
+  content: "➕";
+  margin-left: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-medium);
+  color: white;
+}
+
+/* Enhanced Deregister Button */
+form[action="/deregister"] {
+  background: linear-gradient(135deg, rgba(231, 76, 60, 0.1) 0%, rgba(192, 57, 43, 0.1) 100%);
+  border: 2px solid var(--accent-color);
+  box-shadow: var(--shadow-light);
+  padding: 2rem;
+  text-align: center;
+  margin-top: 3rem;
+}
+
+form[action="/deregister"]::before {
+  background: var(--accent-color);
+  opacity: 0.6;
+}
+
+form[action="/deregister"] button {
+  background: linear-gradient(135deg, var(--accent-color) 0%, #c0392b 100%);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-light);
+  font-size: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+form[action="/deregister"] button::before {
+  content: "⚠️ ";
+  margin-right: 0.5rem;
+}
+
+form[action="/deregister"] button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: var(--transition);
+}
+
+form[action="/deregister"] button:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-heavy);
+  background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+}
+
+form[action="/deregister"] button:hover::after {
+  left: 100%;
+}
+
+/* Note Counter */
+#notes::after {
+  content: attr(data-count) " notes";
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--primary-color);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  z-index: 10;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    margin: 1rem auto;
+    padding: 0 0.75rem;
+  }
+  
+  form {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  h1 {
+    font-size: 2rem;
+  }
+  
+  h3 {
+    font-size: 1.5rem;
+  }
+  
+  .navbar {
+    padding: 0.75rem 0;
+  }
+  
+  .navbar-nav {
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+  
+  .nav-link {
+    padding: 0.75rem 1rem !important;
+    text-align: center;
+  }
+  
+  .btn {
+    width: 100%;
+    padding: 1rem;
+  }
+  
+  .list-group-item {
+    padding: 1.25rem 1rem 1.25rem 80px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .list-group-item .close {
+    align-self: flex-end;
+    margin-left: 0;
+    margin-top: 0.5rem;
+  }
+  
+  textarea.form-control {
+    min-height: 100px;
+  }
+  
+  #notes::before {
+    left: 60px;
+  }
+  
+  form::before {
+    left: 60px;
+  }
+  
+  .list-group-item::before {
+    left: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 0.5rem;
+  }
+  
+  form {
+    padding: 1rem;
+  }
+  
+  h1 {
+    font-size: 1.75rem;
+  }
+  
+  h3 {
+    font-size: 1.25rem;
+  }
+  
+  .form-control {
+    padding: 0.75rem;
+  }
+  
+  .btn {
+    padding: 0.875rem;
+    font-size: 0.95rem;
+  }
+  
+  .list-group-item {
+    padding-left: 60px;
+    min-height: 70px;
+  }
+  
+  .list-group-item::before {
+    left: 30px;
+  }
+  
+  #notes::before,
+  form::before {
+    left: 50px;
+  }
+  
+  .list-group-item .close {
+    width: 28px;
+    height: 28px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Print Styles */
+@media print {
+  body::before {
+    display: none;
+  }
+  
+  .navbar {
+    display: none;
+  }
+  
+  form[action="/deregister"] {
+    display: none;
+  }
+  
+  .alert {
+    display: none;
+  }
+  
+  .btn {
+    display: none;
+  }
+  
+  .close {
+    display: none;
+  }
+  
+  .list-group-item {
+    break-inside: avoid;
+  }
+}
+
+/* Accessibility Improvements */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus styles for keyboard navigation */
+.btn:focus,
+.form-control:focus,
+.nav-link:focus,
+.close:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --border-color: #000;
+    --text-secondary: #000;
+  }
+}
+
+/* Loading animation for notes */
+@keyframes noteSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.list-group-item {
+  animation: noteSlideIn 0.3s ease-out;
+}
+
+/* Pulse animation for empty state */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+#notes:empty::after {
+  animation: pulse 2s infinite;
+}
